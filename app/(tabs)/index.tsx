@@ -1,98 +1,178 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from "react";
+import { View, Text, StyleSheet, TouchableOpacity, Image } from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
-export default function HomeScreen() {
+export default function App() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View style={styles.container}>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <View style={styles.header}>
+        <Image
+          source={require('../../assets/images/prime_video.png')}
+          style={styles.logo}
+        />
+        <Image
+          source={require('../../assets/images/amazon_logo.png')}
+          style={styles.logoAmazon}
+        />
+      </View>
+
+      <View style={styles.menu}>
+        <Text style={styles.menuItem}>Home</Text>
+        <Text style={styles.menuItem}>TV Shows</Text>
+        <Text style={styles.menuItem}>Filmes</Text>
+        <Text style={styles.menuItem}>Infantis</Text>
+      </View>
+
+        <Image
+          source={require('../../assets/images/movies/the_wheel_of_time.png')}
+          style={styles.filmeCartaz}
+        />
+        <Text style={styles.assistindo}>Continue Assistindo</Text>
+
+      <View style={styles.listaFilmes}>
+        <Image
+          source={require('../../assets/images/movies/wheel_of_time.png')}
+          style={styles.filme}
+        />
+        <Image
+          source={require('../../assets/images/movies/inception.png')}
+          style={styles.filme}
+        />
+      </View>
+
+      <Text style={styles.crime}>Filmes Criminais</Text>
+
+      <View style={styles.listaFilmes}>
+        <Image
+          source={require('../../assets/images/movies/dark-knight.png')}
+          style={styles.filme}
+        />
+        <Image
+          source={require('../../assets/images/movies/sherlock_holmes.png')}
+          style={styles.filme}
+        />
+        <Image
+          source={require('../../assets/images/movies/american.png')}
+          style={styles.filme}
+        />
+      </View>
+
+      <Text style={styles.crime}>Outras linguagens</Text>
+
+      <View style={styles.listaFilmes}>
+        <Image
+          source={require('../../assets/images/movies/English.png')}
+          style={styles.filme1}
+        />
+        <Image
+          source={require('../../assets/images/movies/Hindi.png')}
+          style={styles.filme1}
+        />
+        <Image
+          source={require('../../assets/images/movies/Telugu.png')}
+          style={styles.filme1}
+        />
+      </View>
+
+
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1,
+    backgroundColor: "#2C3A4B",
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+
+  header: {
+    position: "absolute",
+    top: 40,
+    width: "100%",
+    alignItems: "center",
+    justifyContent: "center",
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+
+  logo: {
+    width: 140,
+    height: 50,
+    resizeMode: "contain",
+  },
+
+  logoAmazon: {
+    width: 320,
+    height: 80,
+    resizeMode: "contain",
+    marginTop: -60,
+    marginLeft: 30,
+  },
+
+  menu: {
+    position: "absolute",
+    top: 130,
+    width: "100%",
+    flexDirection: "row",
+    justifyContent: "space-around",
+  },
+
+  menuItem: {
+    color: "#fff",
+    fontSize: 14,
+  },
+
+  filmeCartaz: {
+    position: "absolute",
+    top: 170,
+    width: "100%",
+    height: 205,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  assistindo: {
+    color: "#fff",
+    fontSize: 22,
+    marginTop: 375,
+    marginLeft: 20,
+  },
+
+  listaFilmes: {
+    flexDirection: "row",
+    marginTop: 10,
+    marginLeft: 10,
+  },
+
+  filme: {
+    marginRight: 15,
+    height: 95,
+    width: 150,
+    borderRadius: 10,
+  },
+
+  filme1: {
+    marginRight: 15,
+    height: 140,
+    width: 150,
+    borderRadius: 10,
+  },
+
+  crime: {
+    color: "#fff",
+    fontSize: 22,
+    marginTop: 5,
+    marginLeft: 20,
+  },
+
+  button: {
+    backgroundColor: "#1f80e0",
+    paddingVertical: 12,
+    paddingHorizontal: 30,
+    borderRadius: 5,
+  },
+
+  buttonText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "bold",
   },
 });
